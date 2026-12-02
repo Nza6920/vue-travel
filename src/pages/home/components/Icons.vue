@@ -1,19 +1,22 @@
 <template>
   <div class="icons">
-    <swiper :options="swiperOption">
-      <swiper-slide v-for="(page, index) of pages" :key="index">
+    <travel-swiper :options="swiperOption">
+      <div class="swiper-slide" v-for="(page, index) of pages" :key="index">
         <div class="icon" v-for="item of page" :key="item.id">
           <div class="icon-img">
             <img class="icon-img-content" :src="item.imgUrl" :alt="item.desc">
           </div>
           <p class="icon-desc">{{ item.desc }}</p>
         </div>
-      </swiper-slide>
-    </swiper>
+      </div>
+    </travel-swiper>
   </div>
 </template>
 <script>
+import TravelSwiper from 'common/TravelSwiper'
+
 export default {
+  components: { TravelSwiper },
   name: 'HomeIcons',
   data () {
     return {

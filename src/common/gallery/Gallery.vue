@@ -1,20 +1,22 @@
 <template>
   <div class="container" @click="handleGalleryClick">
     <div class="wrapper">
-      <swiper :options="swiperOptions">
+      <travel-swiper :options="swiperOptions">
         <!-- slides -->
-        <swiper-slide
+        <div class="swiper-slide"
           v-for="(item, index) in imgs"
           :key="index">
           <img class="gallery-img" :src="item" />
-        </swiper-slide>
-        <div class="swiper-pagination" slot="pagination"></div>
-      </swiper>
+        </div>
+      </travel-swiper>
     </div>
   </div>
 </template>
 <script>
+import TravelSwiper from 'common/TravelSwiper'
+
 export default {
+  components: { TravelSwiper },
   name: 'CommonGallery',
   props: {
     imgs: {
@@ -27,8 +29,7 @@ export default {
   data () {
     return {
       swiperOptions: {
-        pagination: '.swiper-pagination',
-        paginationType: 'fraction',
+        pagination: { type: 'fraction' },
         observeParents: true,
         observe: true
       }
