@@ -11,7 +11,7 @@
     "build": "vue-cli-service build"
   },
   "dependencies": {
-    "axios": "^0.19.0",
+    "axios": "^1.21.1",
     "babel-polyfill": "^6.26.0",
     "better-scroll": "^1.15.2",
     "fastclick": "^1.0.6",
@@ -36,8 +36,7 @@
     "vue-template-compiler": "2.7.16"
   },
   "engines": {
-    "node": ">=18.12",
-    "npm": ">=9"
+    "node": ">=22.15.0"
   },
   "browserslist": [
     "> 1%",
@@ -49,6 +48,12 @@
     "websocket-driver": "^0.8.1",
     "yorkie": {
       "cross-spawn": "^6.0.10"
-    }
+    },
+    "webpack-dev-server": "^6.1.0",
+    "webpack-dev-middleware": "^8.6.3",
+    "@vue/component-compiler-utils": {
+      "postcss": "^8.5.34"
+    },
+    "serialize-javascript": "^7.1.4"
   }
 }
