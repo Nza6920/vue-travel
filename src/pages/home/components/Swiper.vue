@@ -1,16 +1,18 @@
 <template>
   <div class="wrapper">
-    <swiper :options="swiperOption" v-if="showSwiper">
+    <travel-swiper :options="swiperOption" v-if="showSwiper">
       <!-- slides -->
-      <swiper-slide v-for="item of list" :key="item.id">
+      <div class="swiper-slide" v-for="item of list" :key="item.id">
         <img class="swiper-img" :src="item.imgUrl" :alt="item.id"/>
-      </swiper-slide>
-      <div class="swiper-pagination" slot="pagination"></div>
-    </swiper>
+      </div>
+    </travel-swiper>
   </div>
 </template>
 <script>
+import TravelSwiper from 'common/TravelSwiper'
+
 export default {
+  components: { TravelSwiper },
   name: 'HomeSwiper',
   props: {
     list: Array
@@ -18,7 +20,7 @@ export default {
   data () {
     return {
       swiperOption: {
-        pagination: '.swiper-pagination',
+        pagination: {},
         loop: true
       }
     }
